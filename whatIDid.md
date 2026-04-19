@@ -1,0 +1,3 @@
+- Check viewer works. It's kind of slow on my laptop.
+- Inspect data (png images - office?), traj file and ply files -> ply files very large
+- traj.txt looks like a flattened transformM - try visualizing it

@@ -138,6 +138,7 @@ celerybeat.pid
 .env
 .envrc
 .venv
+.coordinate-conversion-venv
 env/
 venv/
 ENV/
