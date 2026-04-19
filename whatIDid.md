@@ -6,3 +6,8 @@
 - Looks like there is some turning with the current traj file, tried adding unit matrices and just translate along x/y/z, e.g. 1 0 0 1 0 1 0 0 0 0 1 0 0 0 0 1 - translation along x
 - Y feels weird as it translates opposite to the axes (flipped?), X and Z move along the axes
 - Viewer isn't slow, the plys are too big (~3M points per image) -> next step is definitely to downsample.
+
+- So since I don't know target nor current CS and there is no way of finding out (I think?), downsampling is crucial to be able to iterate the changes relatively quickly. Both in terms of viewing the changes in Viewer and more importantly transforming the points to a "new" CS. Hopefully all input images are in same CS :)
+- Talked to chatGPT about downsampling, said that random sampling will be fine for visual inspection. Try and see.
+- Downsampled to 300k points, visually it still looks pretty good in the viewer and is also fast and responsive, structure seems to not be impacted.
+- Looking at the images in the Viewer, image1 kind of creates confusion and from the visualization of traj.txt it seems like it is "further away" than image2 and image3 are. 2 and 3 are very "close" to eachother and also now I see they share some features. Probably remove 1 and try to align 2 and 3 on the common features (pen and shelf).
