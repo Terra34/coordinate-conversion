@@ -34,3 +34,12 @@ pip install -r requirements.txt
 ```
 
 ---
+
+### 5. Run
+
+```bash
+python converter.py \
+    --ply image1.ply image2.ply image3.ply \
+    --traj traj.txt \
+    --out_dir output/
+```

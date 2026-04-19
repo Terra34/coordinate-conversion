@@ -49,7 +49,7 @@ def rotZ(deg: float) -> np.ndarray:
     return np.array([[c,-s,0],[s,c,0],[0,0,1]], dtype=np.float64)
 
 '''    
-    Apply basis change to points:
+    Apply transformation to points:
         p_new = C @ p_old
 '''
 def apply_to_points(points_xyz: np.ndarray, C: np.ndarray) -> np.ndarray:
@@ -59,19 +59,10 @@ def apply_to_points(points_xyz: np.ndarray, C: np.ndarray) -> np.ndarray:
 
 
 '''
-    Apply basis change to pose.
+    Apply transformation to pose.
 '''
 def apply_to_pose(T: np.ndarray, C: np.ndarray) -> np.ndarray:
-    # get rot and trans parts from transformM
-    R = T[:3,:3]
-    t = T[:3, 3]
+    Tout = np.eye(4)
+    Tout[:3,:3] = C
 
-    # apply C
-    Rn = C @ R @ C.T
-    tn = C @ t
-
-    # build new transformM
-    Tout = np.eye(4, dtype=np.float64)
-    Tout[:3,:3] = Rn
-    Tout[:3, 3] = tn
-    return Tout
+    return Tout @ T

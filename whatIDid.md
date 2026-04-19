@@ -15,3 +15,9 @@
 - Made code that applies transformations to plys and trajs -> takes about 32s (reasonable) for 2 downsampled images and traj -> Looks alright in the viewer.
 - Ignoring image1 for now, focusing on 2 and 3, put axes.ply instead of image1 (maybe change the traj as well to center it?)
 - Started flipping things in the Viewer and trying to align images 2 and 3.
+
+- After 30ish minutes I gave up trying to "eyeball it" and figured it would be better to "brute-force" it since its only 48 options for the transformations (handedness, flipping, swaping etc. without translation or non90 degree rotation)
+- Downsampled more aggressively to 50k points, which cut the execution time to ~5s (only image 2&3)
+- Iterated through all 48 options -> none looked even close to correct -> checked for bugs in code
+- Used basis change for pose -> wrong, instead just apply the transformation (same as points)
+- Iterated through all 48 options again -> Found 4 candidates -> decided for 2 best -> decided for best alignment, even though it looks upside down in the viewer!
