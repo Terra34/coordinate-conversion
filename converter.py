@@ -3,6 +3,8 @@ import numpy as np
 from pathlib import Path
 from plyIO import transform_ply, transform_traj
 
+from transformations import rotY
+
 
 def parse_args():
     parser = argparse.ArgumentParser(
@@ -50,13 +52,13 @@ def main():
 
     # Should check traj file has N lines (N = num ply images)
 
-    T = np.array([[-1., 0., 0.], [0., 0., 1.], [0., 1., 0.]])
+    T = np.array([[1., 0., 0.], [0., 0., -1.], [0., 1., 0.]])
 
     print(f"Converting {traj_file.name}...")
     transform_traj(traj_file, out_dir / traj_file.name, T)
     for p in ply_files:
         print(f"Converting {p.name}...")
-        transform_ply(p, out_dir / p.name, T)
+        transform_ply(p, out_dir / p.name, T @ rotY(180))
 
     print("Output dir:", out_dir)
 

@@ -21,3 +21,10 @@
 - Iterated through all 48 options -> none looked even close to correct -> checked for bugs in code
 - Used basis change for pose -> wrong, instead just apply the transformation (same as points)
 - Iterated through all 48 options again -> Found 4 candidates -> decided for 2 best -> decided for best alignment, even though it looks upside down in the viewer!
+
+- Managed to flip the view upside down, though I don't really understand why.
+- The idea was: poses and images behave in different ways (y-axis missmatch from the probe test), so I thought about flipping Y only for the images, but not the poses (C @ flipY() for images, C for poses). I thought this should work because everything would be aligned between poses and images then (handedness and axes orientation), but didn't.
+- Tried flipping Y after the "shared" transformation (flipY() @ C) but that didn't work either - not sure if it even makes sense.
+- Tried flipping X and Z - nothing good.
+- Didn't want to rotate since that keeps handedness (which is currently different for pose and image), but tried anyway
+- Rotating around Y 180\* before C got a result that is identical to provided solution image
